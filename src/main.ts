@@ -138,7 +138,7 @@ async function boot(): Promise<void> {
   })
   new TouchControls(document.getElementById('ui')!, input, () => g.mode === 'playing')
 
-  window.setTimeout(() => ui.show('title'), 250)
+  window.setTimeout(() => ui.showBriefing(), 250)
   // Debug/test hook (read-only use): smoke tests inspect run state through it.
   ;(window as unknown as { __game: unknown }).__game = { game: g, ui, input, save }
 }

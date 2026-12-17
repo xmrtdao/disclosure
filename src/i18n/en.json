@@ -1,6 +1,6 @@
 {
-  "game.title": "SKY CORES",
-  "game.tagline": "Recharge the floating isles before the storm hits",
+  "game.title": "DISCLOSURE",
+  "game.tagline": "A classified signal. An ancient warning. The truth is coming due.",
   "boot.loading": "Loading",
   "boot.tap": "Press any key",
   "menu.play": "Play",
@@ -72,5 +72,18 @@
   "touch.jump": "JUMP",
   "touch.dash": "DASH",
   "touch.pause": "Pause",
-  "credits.fonts": "Fonts: ManusCC0, ManusCC0 Sans CJK SC (CC0 1.0)"
+  "credits.fonts": "Fonts: ManusCC0, ManusCC0 Sans CJK SC (CC0 1.0)",
+  "briefing.location": "LOW EARTH ORBIT  //  FLIGHT DECK",
+  "briefing.header": "INCOMING TRANSMISSION  •  CLASSIFIED",
+  "briefing.objectiveLabel": "MISSION OBJECTIVE",
+  "briefing.objective": "Investigate the signal. Secure the anomaly fragment.",
+  "briefing.next": "Continue",
+  "briefing.enter": "Enter the flight deck",
+  "briefing.footer": "TRANSMISSION ENDS  //  NO RESPONSE EXPECTED",
+  "briefing.beat1.speaker": "LT. SATO  /  NAVIGATION",
+  "briefing.beat1.line": "We have a repeating signal over the eastern Mediterranean. Its pulse predates every satellite—and matches a fragment from the sealed archive.",
+  "briefing.beat2.speaker": "COMMANDER REYES  /  FLIGHT DECK",
+  "briefing.beat2.line": "This is an observation vessel. We are not to make contact. But the signal is changing the atmosphere below us.",
+  "briefing.beat3.speaker": "MISSION CONTROL  /  EARTH",
+  "briefing.beat3.line": "Survey the deck, identify the anomaly, and recover its fragment. Report what you find before the next signal reaches Earth."
 }

@@ -1,6 +1,6 @@
 {
-  "game.title": "天空核心",
-  "game.tagline": "在风暴来临前，为浮空群岛重新充能",
+  "game.title": "Disclosure",
+  "game.tagline": "机密信号，古老警告，真相即将揭晓。",
   "boot.loading": "加载中",
   "boot.tap": "按任意键开始",
   "menu.play": "开始游戏",
@@ -72,5 +72,18 @@
   "touch.jump": "跳跃",
   "touch.dash": "冲刺",
   "touch.pause": "暂停",
-  "credits.fonts": "字体：ManusCC0、ManusCC0 Sans CJK SC（CC0 1.0）"
+  "credits.fonts": "字体：ManusCC0、ManusCC0 Sans CJK SC（CC0 1.0）",
+  "briefing.location": "近地轨道  //  飞行甲板",
+  "briefing.header": "收到加密通讯  •  机密",
+  "briefing.objectiveLabel": "任务目标",
+  "briefing.objective": "调查信号，回收异常碎片。",
+  "briefing.next": "继续",
+  "briefing.enter": "进入飞行甲板",
+  "briefing.footer": "通讯结束  //  无需回复",
+  "briefing.beat1.speaker": "佐藤中尉  /  导航员",
+  "briefing.beat1.line": "东地中海上空出现重复信号。它的脉冲早于所有卫星，也与密封档案中的一段记录相符。",
+  "briefing.beat2.speaker": "雷耶斯指挥官  /  飞行甲板",
+  "briefing.beat2.line": "这里是观察舰。命令是不许接触。但下方的大气正在受到信号影响。",
+  "briefing.beat3.speaker": "任务控制中心  /  地球",
+  "briefing.beat3.line": "侦察甲板，确认异常，并回收碎片。在下一次信号抵达地球前汇报发现。"
 }

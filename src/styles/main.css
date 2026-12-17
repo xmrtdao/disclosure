@@ -455,3 +455,21 @@ body.has-touch .hint.is-active { transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+
+/* ─── Opening mission briefing ─────────────────────────────────────────── */
+.screen-briefing { padding: calc(22px + var(--safe-t)) calc(18px + var(--safe-r)) calc(22px + var(--safe-b)) calc(18px + var(--safe-l)); background: radial-gradient(ellipse at 50% 42%, rgba(22, 45, 59, 0.72), rgba(8, 13, 23, 0.94) 72%); }
+.briefing-card { position: relative; width: min(680px, 100%); max-height: 100%; overflow: auto; padding: clamp(22px, 5vw, 46px); background: linear-gradient(160deg, rgba(14, 28, 39, 0.97), rgba(12, 16, 29, 0.98)); border: 1px solid rgba(125, 205, 220, 0.38); box-shadow: 0 22px 90px rgba(0, 0, 0, 0.55), inset 0 1px rgba(255,255,255,0.06); display: flex; flex-direction: column; gap: 18px; }
+.briefing-kicker, .briefing-meta, .briefing-foot { font: 700 11px var(--display); letter-spacing: 0.18em; color: #8fc4cd; }
+.briefing-meta { display: flex; justify-content: space-between; gap: 10px; color: #d6b66c; }
+.briefing-counter { white-space: nowrap; }
+.briefing-rule { height: 1px; background: linear-gradient(90deg, rgba(143,196,205,.75), transparent); }
+.briefing-speaker { margin: 8px 0 0; color: #eff6f5; font: 800 clamp(17px, 3vw, 22px) var(--display); letter-spacing: 0.06em; }
+.briefing-line { min-height: 5.2em; margin: 0; color: rgba(240, 246, 244, 0.88); font-size: clamp(16px, 2.3vw, 20px); line-height: 1.65; }
+.briefing-objective { display: grid; gap: 7px; padding: 14px 16px; background: rgba(97, 161, 171, 0.1); border-left: 3px solid #d6b66c; }
+.briefing-objective span { color: #d6b66c; font: 700 10px var(--display); letter-spacing: 0.16em; }
+.briefing-objective b { color: #eff6f5; font-size: 14px; line-height: 1.5; }
+.briefing-card .menu { justify-content: flex-start; margin-top: 4px; }
+.briefing-card .btn { min-height: 48px; touch-action: manipulation; }
+.briefing-foot { opacity: 0.55; font-size: 9px; }
+@media (max-width: 600px) { .screen-briefing { place-items: center; } .briefing-card { gap: 14px; padding: 22px 20px; } .briefing-line { min-height: 0; } .briefing-foot { display: none; } .briefing-card .menu-row .btn { width: 100%; } }

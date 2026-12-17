@@ -6,7 +6,7 @@ import { CONFIG } from '../game/config'
 import type { Compass, Hint } from '../game/game'
 import { formatClock, stars, type RunState } from '../game/rules'
 
-export type Screen = 'boot' | 'title' | 'hud' | 'pause' | 'settings' | 'leaderboard' | 'results'
+export type Screen = 'boot' | 'briefing' | 'title' | 'hud' | 'pause' | 'settings' | 'leaderboard' | 'results'
 
 export type UiActions = {
   play(): void
@@ -46,6 +46,7 @@ export class Ui {
   private savedRank = -1
   private stormShown = false
   private lastMethod = ''
+  private briefingBeat = 0
 
   constructor(
     private readonly i18n: I18n,
@@ -72,6 +73,13 @@ export class Ui {
   show(screen: Screen): void {
     this.stack.length = 0
     this.setScreen(screen)
+  }
+
+  /** Present the opening mission briefing on each fresh load. */
+  showBriefing(): void {
+    this.briefingBeat = 0
+    this.show('briefing')
+    this.renderBriefing()
   }
 
   /** Open an overlay screen (settings, leaderboard) that returns to the current one on Back. */
@@ -263,6 +271,27 @@ export class Ui {
     el.textContent = this.i18n.t('menu.best', { score: best.toLocaleString(this.i18n.locale) })
   }
 
+  private renderBriefing(): void {
+    const beat = Math.max(0, Math.min(2, this.briefingBeat))
+    const key = `briefing.beat${beat + 1}`
+    this.q<HTMLElement>('[data-slot="briefing-speaker"]').textContent = this.i18n.t(`${key}.speaker`)
+    this.q<HTMLElement>('[data-slot="briefing-line"]').textContent = this.i18n.t(`${key}.line`)
+    this.q<HTMLElement>('.briefing-counter').textContent = `${String(beat + 1).padStart(2, '0')} / 03`
+    this.q<HTMLElement>('[data-slot="briefing-button"]').textContent = this.i18n.t(beat < 2 ? 'briefing.next' : 'briefing.enter')
+  }
+
+  private advanceBriefing(): void {
+    if (this.screen !== 'briefing') return
+    this.audio.unlock()
+    this.audio.play('ui')
+    if (this.briefingBeat < 2) {
+      this.briefingBeat += 1
+      this.renderBriefing()
+    } else {
+      this.show('title')
+    }
+  }
+
   // ─── settings ───────────────────────────────────────────────────────────
 
   /** Re-read the save into the Settings controls (call after changing settings outside the UI). */
@@ -317,6 +346,7 @@ export class Ui {
       case 'back': this.back(); break
       case 'save-score': this.saveScore(); break
       case 'pause': window.dispatchEvent(new CustomEvent('game:pause')); break
+      case 'briefing-next': this.advanceBriefing(); break
     }
   }
 
@@ -329,6 +359,11 @@ export class Ui {
 
   private onKey(e: KeyboardEvent): void {
     if (this.screen === 'hud' || this.screen === 'boot') return
+    if (this.screen === 'briefing' && (e.code === 'Enter' || e.code === 'Space')) {
+      e.preventDefault()
+      this.advanceBriefing()
+      return
+    }
     const typing = (e.target as HTMLElement).matches?.('input[type="text"]')
     if ((e.code === 'Escape' || (e.code === 'Backspace' && !typing)) && this.screen !== 'title') {
       // The pause toggle in main.ts owns Escape on the pause screen itself.
@@ -414,6 +449,7 @@ export class Ui {
     this.renderHint()
     if (this.screen === 'title') this.renderBest()
     if (this.screen === 'leaderboard') this.renderLeaderboard()
+    if (this.screen === 'briefing') this.renderBriefing()
     this.hudCache.clear()
     document.title = this.i18n.t('game.title')
   }
@@ -469,6 +505,19 @@ export class Ui {
     </nav>
   </div>
   <footer class="bottom-bar"><div class="prompts"></div><small data-i18n="credits.fonts"></small></footer>
+</section>
+
+<section class="screen screen-briefing screen-modal" data-screen="briefing" aria-label="Mission briefing">
+  <div class="briefing-card" aria-live="polite" aria-atomic="true">
+    <div class="briefing-kicker" data-i18n="briefing.location"></div>
+    <div class="briefing-meta"><span data-i18n="briefing.header"></span><span class="briefing-counter"></span></div>
+    <div class="briefing-rule"></div>
+    <h2 class="briefing-speaker" data-slot="briefing-speaker"></h2>
+    <p class="briefing-line" data-slot="briefing-line"></p>
+    <div class="briefing-objective"><span data-i18n="briefing.objectiveLabel"></span><b data-i18n="briefing.objective"></b></div>
+    <nav class="menu menu-row"><button data-nav class="btn btn-primary" data-action="briefing-next"><span data-slot="briefing-button"></span></button></nav>
+    <div class="briefing-foot" data-i18n="briefing.footer"></div>
+  </div>
 </section>
 
 <section class="screen screen-hud" data-screen="hud">
