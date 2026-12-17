@@ -1,17 +1,34 @@
-# Playable flight deck
+# Disclosure — Playable Flight Deck
 
-Third-person investigation run on the black flight deck above Earth. This is the improved loop on top of the original prototype: a classified briefing, six named anomaly fragments, readable terminals, patrolling sentinels, dash, scan, score, and English / 中文.
+This folder contains an independently runnable React Three Fiber version of Disclosure’s flight-deck investigation loop. It includes the classified briefing, six named anomaly fragments, readable terminals, patrolling sentinels, dash and scan abilities, score/ending flow, touch controls, and English / Simplified Chinese copy.
 
-## Play
+## Run locally
 
-- **Start** drops you on the deck. The briefing is on the title card.
-- **WASD** moves relative to the camera. **A** strafes left, **D** strafes right. The suit turns toward the way you move.
-- **Click** the deck to look. **Space** jumps, **Shift** sprints, **F** or left-click dashes, **Q** scans (slows sentinels), **E** reads a terminal, **Esc** pauses.
-- Gamepad: left stick move, right stick look, **A** jump, **X** dash, **B** read, **Y** scan, bumpers sprint, **Start** pause.
+From the repository root:
+
+```sh
+pnpm --dir playable install
+pnpm --dir playable dev
+```
+
+Open the local URL printed by Vite. Build the standalone playable app with:
+
+```sh
+pnpm --dir playable build
+```
+
+The root Vite prototype remains unchanged. The playable app has its own package manifest and lockfile so its React, React Three Fiber, and Tailwind dependencies do not leak into the original prototype.
+
+## Controls
+
+- **Start** begins the run from the title/briefing screen.
+- **WASD** moves relative to the camera. **A** and **D** strafe; the suit turns toward movement.
+- **Mouse click** looks around. **Space** jumps, **Shift** sprints, **F** or left-click dashes, **Q** scans (slows sentinels), **E** reads a terminal, and **Esc** pauses.
+- Gamepad: left stick moves, right stick looks, **A** jumps, **X** dashes, **B** reads, **Y** scans, bumpers sprint, and **Start** pauses.
 - Touch: left stick moves, the right side looks, and the buttons jump, dash, scan, and sprint.
-- Secure all six fragments before the clock or the sentinels end the run. Best score stays on this device.
+- Secure all six fragments before the timer or sentinels end the run. Best score and settings stay on this device.
 
-## Source
+## Source map
 
 | Path | Role |
 | --- | --- |
@@ -20,6 +37,5 @@ Third-person investigation run on the black flight deck above Earth. This is the
 | `src/game/world.tsx` | Flight deck, Earth, tentacles, suit |
 | `src/game/ui.tsx` | Briefing, HUD, evidence, touch controls |
 | `src/game/i18n.ts` | English and Simplified Chinese |
-| `src/components/disclosure-game.tsx` | Canvas shell and keyboard |
-
-These modules are written for the React Three Fiber shell (`three`, `@react-three/fiber`). The Vite prototype in the repo root is unchanged.
+| `src/components/disclosure-game.tsx` | Canvas shell and keyboard/mouse input |
+| `src/main.tsx` | Standalone React entrypoint |
