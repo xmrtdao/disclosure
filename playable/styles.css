@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "@fontsource/chakra-petch/500.css";
+@import "@fontsource/chakra-petch/600.css";
+@import "@fontsource/sora/400.css";
+@import "@fontsource/sora/600.css";
+
+@theme {
+  --color-bg: #07090c;
+  --color-surface: #12171c;
+  --color-fg: #e7e4da;
+  --color-muted: #8e9890;
+  --color-amber: #e0a44a;
+  --color-cyan: #5de8f5;
+  --color-line: #243038;
+  --font-display: "Chakra Petch", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-sans: "Sora", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  #root {
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

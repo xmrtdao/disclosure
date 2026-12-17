@@ -6,7 +6,7 @@
 
 Each fresh load now opens with a three-part classified briefing: navigation detects an anomalous signal, the commander warns against contact, and mission control assigns the first investigation. Players get a clear objective—to investigate the signal and secure its anomaly fragment—before entering the flight-deck title menu. Dialogue and objective text are localized in English and Simplified Chinese. The briefing can be advanced by its on-screen button or Enter/Space; gamepad players can use the focused menu button.
 
-The current scene work replaces the starter's floating-island environment with a dark flight deck, panoramic Earth viewport, exterior tentacle-like hull forms, consoles, and signal artifacts. The opening briefing establishes the premise, but exploration objectives, character conversations beyond the intro, evidence linking, and story progression remain early-prototype work. Online services are not enabled; play is currently offline.
+The current scene work replaces the starter's floating-island environment with a dark flight deck, panoramic Earth viewport, exterior tentacle-like hull forms, consoles, and signal artifacts. A playable investigation loop — named fragments, terminals, sentinels, scan, and a disclosure ending — lives in [`playable/`](playable/README.md). The Vite prototype in this repo root is unchanged.
 
 ## Run locally
 
